@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📖 喵生档案馆 | 喵屿空间</title>
+  <link rel="preload" href="../js/data.js" as="script">
+  <link rel="preload" href="../js/utils.js" as="script">
+  <link rel="preload" href="../js/main.js" as="script">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <div id="floatingCart" class="floating-cart" onclick="scrollToCart()">
+    <span class="floating-cart-icon">🛒</span>
+    <span id="floatingCartCount" class="floating-cart-count">0</span>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="../index.html" class="logo">
+          <img src="../img/喵屿空间.png" alt="喵屿空间">
+          <span>喵屿空间</span>
+        </a>
+        <nav class="nav-links">
+          <a href="../index.html">🐾 喵星人迎宾厅</a>
+          <a href="cats.html" class="active">📖 喵生档案馆</a>
+          <a href="booking.html">📅 心动预约站</a>
+          <a href="history.html">📜 喵爪时光轴</a>
+          <a href="services.html">✨ 喵力补给站</a>
+          <a href="contact.html">📞 喵语热线</a>
+        </nav>
+        <div class="user-actions">
+          <a href="profile.html" class="btn btn-sm">👤 我的</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section bg-warm section-compact">
+    <div class="container">
+      <div class="page-hero">
+        <div class="page-hero-icon">📖</div>
+        <h1>喵生档案馆</h1>
+        <p class="page-hero-subtitle">每一位毛茸茸小伙伴的专属档案<br><span>点击猫咪卡片，探索它们的奇妙故事</span></p>
+        <div class="page-hero-stats">
+          <div class="page-hero-stat">
+            <div class="page-hero-stat-number">12+</div>
+            <div class="page-hero-stat-label">可爱猫咪</div>
+          </div>
+          <div class="page-hero-stat-divider"></div>
+          <div class="page-hero-stat">
+            <div class="page-hero-stat-number">5</div>
+            <div class="page-hero-stat-label">珍稀品种</div>
+          </div>
+          <div class="page-hero-stat-divider"></div>
+          <div class="page-hero-stat">
+            <div class="page-hero-stat-number">∞</div>
+            <div class="page-hero-stat-label">治愈时刻</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <button class="btn btn-sm filter-btn active" data-filter="all">全部</button>
+        <button class="btn btn-sm filter-btn btn-outline" data-filter="available">可预约</button>
+        <button class="btn btn-sm filter-btn btn-outline" data-filter="male">小王子</button>
+        <button class="btn btn-sm filter-btn btn-outline" data-filter="female">小公主</button>
+      </div>
+
+      <div class="card-grid" id="catsGrid"></div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <p>暂无符合条件的猫咪</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="catDetailModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalCatName"></h3>
+        <button class="modal-close" onclick="closeCatModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalCatContent"></div>
+      <div class="modal-footer">
+        <button id="modalFavoriteBtn" class="btn btn-outline" onclick="toggleFavorite()">♡ 收藏</button>
+        <a id="modalBookBtn" href="booking.html" class="btn btn-primary">立即预约</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>准备好与猫咪相遇了吗？</h3>
+          <p>快来预约吧，可爱的小猫咪们正等着你</p>
+          <a href="booking.html" class="btn btn-white">立即预约</a>
+        </div>
+        <div class="footer-section">
+          <h3>快速链接</h3>
+          <a href="cats.html">📖 喵生档案馆</a>
+          <a href="booking.html">📅 心动预约站</a>
+          <a href="services.html">✨ 喵力补给站</a>
+          <a href="contact.html">📞 喵语热线</a>
+        </div>
+        <div class="footer-section">
+          <h3>联系方式</h3>
+          <p>📍 喵星喵咪城市星光大道</p>
+          <p>📞 888-8888-8888</p>
+          <p>🕐 10:00 - 20:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 喵屿空间. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('modal-overlay')) {
+        closeCatModal();
+      }
+    });
+  </script>
+</body>
+</html>

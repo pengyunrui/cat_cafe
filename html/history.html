@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📜 喵爪时光轴 | 喵屿空间</title>
+  <link rel="preload" href="../js/data.js" as="script">
+  <link rel="preload" href="../js/utils.js" as="script">
+  <link rel="preload" href="../js/main.js" as="script">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <div id="floatingCart" class="floating-cart" onclick="scrollToCart()">
+    <span class="floating-cart-icon">🛒</span>
+    <span id="floatingCartCount" class="floating-cart-count">0</span>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="../index.html" class="logo">
+          <img src="../img/喵屿空间.png" alt="喵屿空间">
+          <span>喵屿空间</span>
+        </a>
+        <nav class="nav-links">
+          <a href="../index.html">🐾 喵星人迎宾厅</a>
+          <a href="cats.html">📖 喵生档案馆</a>
+          <a href="booking.html">📅 心动预约站</a>
+          <a href="history.html" class="active">📜 喵爪时光轴</a>
+          <a href="services.html">✨ 喵力补给站</a>
+          <a href="contact.html">📞 喵语热线</a>
+        </nav>
+        <div class="user-actions">
+          <a href="profile.html" class="btn btn-sm">👤 我的</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section bg-warm" style="padding-top: 30px; padding-bottom: 20px;">
+    <div class="container">
+      <div class="page-hero">
+        <div class="page-hero-icon">📜</div>
+        <h1>喵爪时光轴</h1>
+        <p class="page-hero-subtitle">每一段与喵星人的回忆，都值得被温柔收藏<br><span>在这里查看和管理您的预约记录</span></p>
+        <div class="page-hero-stats">
+          <div class="page-hero-stat">
+            <div class="page-hero-stat-number" id="totalOrders">0</div>
+            <div class="page-hero-stat-label">总预约</div>
+          </div>
+          <div class="page-hero-stat-divider"></div>
+          <div class="page-hero-stat">
+            <div class="page-hero-stat-number" id="completedOrders">0</div>
+            <div class="page-hero-stat-label">已完成</div>
+          </div>
+          <div class="page-hero-stat-divider"></div>
+          <div class="page-hero-stat">
+            <div class="page-hero-stat-number" id="pendingOrders">0</div>
+            <div class="page-hero-stat-label">待确认</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-min-height">
+    <div class="container">
+      <div style="display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+        <button class="btn filter-order-btn active" data-filter="all">全部</button>
+        <button class="btn btn-outline filter-order-btn" data-filter="pending">待确认</button>
+        <button class="btn btn-outline filter-order-btn" data-filter="completed">已完成</button>
+        <button class="btn btn-outline filter-order-btn" data-filter="cancelled">已取消</button>
+      </div>
+
+      <div id="ordersList">
+      </div>
+
+      <div id="emptyOrders" class="empty-state" style="display: none;">
+        <div class="empty-state-icon">📋</div>
+        <h3>暂无预约记录</h3>
+        <p>快去预约一只可爱的猫咪吧</p>
+        <a href="booking.html" class="btn btn-primary" style="margin-top: 20px;">立即预约</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>关于我们</h3>
+          <p>喵屿空间是一家以猫咪为主题的特色咖啡馆，致力于为爱猫人士提供一个温馨舒适的休闲空间。</p>
+        </div>
+        <div class="footer-section">
+          <h3>快速链接</h3>
+          <a href="cats.html">📖 喵生档案馆</a>
+          <a href="booking.html">📅 心动预约站</a>
+          <a href="services.html">✨ 喵力补给站</a>
+          <a href="contact.html">📞 喵语热线</a>
+        </div>
+        <div class="footer-section">
+          <h3>联系方式</h3>
+          <p>📍 喵星喵咪城市星光大道</p>
+          <p>📞 888-8888-8888</p>
+          <p>🕐 10:00 - 20:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 喵屿空间. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+  <script>
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initFilters();
+      renderOrders();
+      updateOrderStats();
+    });
+
+    function updateOrderStats() {
+      const orders = getUserOrders();
+      const total = orders.length;
+      const completed = orders.filter(o => o.status === 'completed').length;
+      const pending = orders.filter(o => o.status === 'pending').length;
+      
+      document.getElementById('totalOrders').textContent = total;
+      document.getElementById('completedOrders').textContent = completed;
+      document.getElementById('pendingOrders').textContent = pending;
+    }
+
+    function initFilters() {
+      const filterBtns = document.querySelectorAll('.filter-order-btn');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          filterBtns.forEach(b => {
+            b.classList.remove('active');
+            b.classList.add('btn-outline');
+          });
+          this.classList.add('active');
+          this.classList.remove('btn-outline');
+          currentFilter = this.dataset.filter;
+          renderOrders();
+        });
+      });
+    }
+
+    function renderOrders() {
+      const container = document.getElementById('ordersList');
+      const emptyState = document.getElementById('emptyOrders');
+
+      let orders = getUserOrders();
+
+      if (currentFilter !== 'all') {
+        orders = orders.filter(order => order.status === currentFilter);
+      }
+
+      if (orders.length === 0) {
+        container.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      container.style.display = 'flex';
+      container.style.flexDirection = 'column';
+      container.style.gap = '20px';
+      emptyState.style.display = 'none';
+
+      container.innerHTML = orders.map(order => `
+        <div class="card">
+          <div class="card-body">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+              <div>
+                <h3 style="color: var(--primary-color); margin-bottom: 5px;">${order.catName}</h3>
+                <p style="color: var(--text-light); font-size: 14px;">订单号: ${order.id}</p>
+              </div>
+              <span class="badge ${Utils.order.getStatusClass(order.status)}">${Utils.order.getStatusText(order.status)}</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 15px;">
+              <div>
+                <div style="color: var(--text-light); font-size: 14px;">预约日期</div>
+                <div style="font-weight: 500;">${order.date}</div>
+              </div>
+              <div>
+                <div style="color: var(--text-light); font-size: 14px;">预约时间</div>
+                <div style="font-weight: 500;">${order.time}</div>
+              </div>
+              <div>
+                <div style="color: var(--text-light); font-size: 14px;">预约金额</div>
+                <div style="font-weight: 500; color: var(--primary-color);">¥${order.price}</div>
+              </div>
+            </div>
+
+            ${order.notes ? `
+              <div style="padding: 10px; background: var(--bg-light); border-radius: 6px; margin-bottom: 15px;">
+                <span style="color: var(--text-light); font-size: 14px;">备注：</span>
+                <span>${order.notes}</span>
+              </div>
+            ` : ''}
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid #eee;">
+              <div style="font-size: 14px; color: var(--text-light);">
+                创建于 ${Utils.date.formatDateTime(order.createdAt)}
+              </div>
+              <div style="display: flex; gap: 10px;">
+                ${order.status === 'pending' ? `
+                  <button class="btn btn-sm btn-primary" onclick="confirmOrderAction('${order.id}')">确认完成</button>
+                  <button class="btn btn-sm btn-outline" onclick="cancelOrderAction('${order.id}')">取消预约</button>
+                ` : ''}
+                ${order.status === 'completed' ? `
+                  <a href="booking.html?catId=${order.catId}" class="btn btn-sm btn-primary">再次预约</a>
+                ` : ''}
+                ${order.status === 'cancelled' ? `
+                  <button class="btn btn-sm btn-outline" style="color: #B85450; border-color: #B85450;" onclick="deleteOrderAction('${order.id}')">删除记录</button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function cancelOrderAction(orderId) {
+      if (confirm('确定要取消该预约吗？')) {
+        cancelOrder(orderId);
+        Utils.notification.success('预约已取消');
+        renderOrders();
+      }
+    }
+
+    function confirmOrderAction(orderId) {
+      if (confirm('确认该预约已完成吗？')) {
+        confirmOrder(orderId);
+        Utils.notification.success('预约已确认完成');
+        renderOrders();
+      }
+    }
+
+    function deleteOrderAction(orderId) {
+      if (confirm('确定要删除该记录吗？此操作不可恢复。')) {
+        deleteOrder(orderId);
+        Utils.notification.success('记录已删除');
+        renderOrders();
+      }
+    }
+  </script>
+</body>
+</html>

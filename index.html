@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐱 喵屿空间 | 猫咪咖啡馆</title>
+  <link rel="preload" href="js/data.js" as="script">
+  <link rel="preload" href="js/utils.js" as="script">
+  <link rel="preload" href="js/main.js" as="script">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="floatingCart" class="floating-cart" onclick="scrollToCart()">
+    <span class="floating-cart-icon">🛒</span>
+    <span id="floatingCartCount" class="floating-cart-count">0</span>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="index.html" class="logo">
+          <img src="img/喵屿空间.png" alt="喵屿空间">
+          <span>喵屿空间</span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="active">🐾 喵星人迎宾厅</a>
+          <a href="html/cats.html">📖 喵生档案馆</a>
+          <a href="html/booking.html">📅 心动预约站</a>
+          <a href="html/history.html">📜 喵爪时光轴</a>
+          <a href="html/services.html">✨ 喵力补给站</a>
+          <a href="html/contact.html">📞 喵语热线</a>
+        </nav>
+        <div class="user-actions">
+          <a href="html/profile.html" class="btn btn-sm">👤 我的</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section section-hero">
+    <div class="container">
+      <div class="section-hero-title">
+        <h1>🐱 喵语时光</h1>
+      </div>
+      
+      <div class="three-cols">
+        <div class="col-item">
+          <div class="col-item-icon">✨</div>
+          <h3 class="col-item-title">星尘邂逅</h3>
+          <div class="col-item-divider"></div>
+          <p class="col-item-text">当暖阳透过纱帘洒在肉垫上，让毛茸茸的温暖融化所有疲惫。每一只猫咪都是来自喵星的使者，带着治愈的使命，走进你的生活。</p>
+        </div>
+        
+      <div class="col-divider"></div>
+        <div class="col-item">
+          <div class="col-item-icon">🏠</div>
+          <h3 class="col-item-title">关于喵屿空间</h3>
+          <div class="col-item-divider"></div>
+          <p class="col-item-text">2026 年春天，我们在钢筋森林里种下一座毛绒绒的乌托邦。12 只蓝眼睛精灵，5 只缅因巨婴，还有偷喝拿铁的布偶小偷...</p>
+        </div>
+      <div class="col-divider"></div>
+        
+        <div class="col-item">
+          <div class="col-item-icon">💝</div>
+          <h3 class="col-item-title">治愈时刻</h3>
+          <div class="col-item-divider"></div>
+          <p class="col-item-text">当猫咪蜷成毛球在你膝头打盹，时光会变得很轻很轻。一杯咖啡，一只猫，一下午的慵懒时光。</p>
+        </div>
+      </div>
+      
+      <div class="center-buttons">
+        <a href="html/booking.html" class="btn btn-primary">🚀 撸猫直通车</a>
+        <a href="html/cats.html" class="btn btn-secondary">🔍 探索喵星人</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-warm">
+    <div class="container">
+      <div class="section-header">
+        <h2>⭐ 明星猫咪</h2>
+        <a href="html/cats.html">查看全部 →</a>
+      </div>
+      <div class="four-cols" id="featuredCats"></div>
+    </div>
+  </section>
+
+  <section class="section bg-card">
+    <div class="container">
+      <div class="section-header">
+        <h2>✨ 喵力补给站</h2>
+        <a href="html/services.html">查看全部 →</a>
+      </div>
+      <div class="four-cols" id="featuredServices"></div>
+    </div>
+  </section>
+
+  <section class="section bg-warm">
+    <div class="container">
+      <div class="section-header">
+        <h2>🐾 开启萌爪约会之旅</h2>
+      </div>
+      <div class="four-cols">
+        <div class="step-card">
+          <div class="step-card-number">1</div>
+          <div class="step-card-icon">🐱</div>
+          <h4>心动邂逅</h4>
+          <p>在猫咪图鉴中寻找让你一见倾心的毛茸茸伙伴</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card-number">2</div>
+          <div class="step-card-icon">📅</div>
+          <h4>时光之约</h4>
+          <p>挑选专属黄金时段，为TA预留温柔时光</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card-number">3</div>
+          <div class="step-card-icon">💝</div>
+          <h4>爱的契约</h4>
+          <p>填写温馨小档案，锁定这场浪漫之约</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card-number">4</div>
+          <div class="step-card-icon">✨</div>
+          <h4>萌力全开</h4>
+          <p>沉浸式撸猫体验，收获治愈系美好时光</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-card">
+    <div class="container">
+      <div class="section-header">
+        <h2>💬 客户评价</h2>
+      </div>
+      <div class="four-cols" id="testimonialsList"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>准备好与猫咪相遇了吗？</h3>
+          <p>快来预约吧，可爱的小猫咪们正等着你</p>
+          <a href="html/booking.html" class="btn btn-white">立即预约</a>
+        </div>
+        <div class="footer-section">
+          <h3>快速链接</h3>
+          <a href="html/cats.html">📖 喵生档案馆</a>
+          <a href="html/booking.html">📅 心动预约站</a>
+          <a href="html/history.html">📜 喵爪时光轴</a>
+          <a href="html/services.html">✨ 喵力补给站</a>
+          <a href="html/contact.html">📞 喵语热线</a>
+        </div>
+        <div class="footer-section">
+          <h3>联系方式</h3>
+          <p>📍 喵星喵咪城市星光大道</p>
+          <p>📞 888-8888-8888</p>
+          <p>🕐 10:00 - 20:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 喵屿空间. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

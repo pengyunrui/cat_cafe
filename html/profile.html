@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👤 我的主页 | 喵屿空间</title>
+  <link rel="preload" href="../js/data.js" as="script">
+  <link rel="preload" href="../js/utils.js" as="script">
+  <link rel="preload" href="../js/main.js" as="script">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <div id="floatingCart" class="floating-cart" onclick="scrollToCart()">
+    <span class="floating-cart-icon">🛒</span>
+    <span id="floatingCartCount" class="floating-cart-count">0</span>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="../index.html" class="logo">
+          <img src="../img/喵屿空间.png" alt="喵屿空间">
+          <span>喵屿空间</span>
+        </a>
+        <nav class="nav-links">
+          <a href="../index.html">🐾 喵星人迎宾厅</a>
+          <a href="cats.html">📖 喵生档案馆</a>
+          <a href="booking.html">📅 心动预约站</a>
+          <a href="history.html">📜 喵爪时光轴</a>
+          <a href="services.html">✨ 喵力补给站</a>
+          <a href="contact.html">📞 喵语热线</a>
+        </nav>
+        <div class="user-actions">
+          <a href="profile.html" class="btn btn-sm">👤 我的</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section bg-warm">
+    <div class="container">
+      <div class="profile-header">
+        <img id="userAvatar" src="" alt="头像" class="avatar avatar-lg" style="margin: 0 auto 15px;">
+        <h2 id="userNickname" class="text-center"></h2>
+        <p id="userMemberLevel" class="text-center" style="color: var(--text-muted);"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <div id="userPoints" class="stat-value"></div>
+          <div class="stat-label">积分</div>
+        </div>
+        <div class="card stat-card">
+          <div id="userBalance" class="stat-value"></div>
+          <div class="stat-label">余额</div>
+        </div>
+        <div class="card stat-card">
+          <div id="userCoupons" class="stat-value"></div>
+          <div class="stat-label">优惠券</div>
+        </div>
+        <div class="card stat-card">
+          <div id="totalOrders" class="stat-value"></div>
+          <div class="stat-label">预约次数</div>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <div class="card-body">
+          <h3 class="mb-15">编辑个人信息</h3>
+          <form id="profileForm">
+            <div class="form-group">
+              <label class="form-label">头像</label>
+              <div class="form-row">
+                <img id="profileAvatarPreview" src="" alt="头像预览" class="avatar avatar-sm">
+                <input type="text" class="form-control" id="profileAvatar" placeholder="输入头像图片路径">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">昵称</label>
+              <input type="text" class="form-control" id="profileNickname" placeholder="请输入昵称">
+            </div>
+            <div class="form-group">
+              <label class="form-label">手机号码</label>
+              <input type="tel" class="form-control" id="profilePhone" placeholder="请输入手机号码">
+            </div>
+            <div class="form-group">
+              <label class="form-label">微信号</label>
+              <input type="text" class="form-control" id="profileWechat" placeholder="请输入微信号">
+            </div>
+            <div class="form-group">
+              <label class="form-label">邮箱</label>
+              <input type="email" class="form-control" id="profileEmail" placeholder="请输入邮箱">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">性别</label>
+                <select class="form-control" id="profileGender">
+                  <option value="">请选择</option>
+                  <option value="male">男</option>
+                  <option value="female">女</option>
+                  <option value="other">保密</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">生日</label>
+                <input type="date" class="form-control" id="profileBirthday">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">会员等级</label>
+              <input type="text" class="form-control" id="profileMemberLevel" readonly style="background: var(--bg-light);">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">保存修改</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="section-gap">
+        <h3 class="mb-15">我的收藏</h3>
+        <div class="card-grid" id="favoriteCats"></div>
+        <div id="noFavorites" class="empty-state hidden">
+          <p>暂无收藏，快去挑选心仪的猫咪吧！</p>
+          <a href="cats.html" class="btn btn-primary" style="margin-top: 10px;">去挑选</a>
+        </div>
+      </div>
+
+      <div class="section-gap">
+        <h3 class="mb-15">预约统计</h3>
+        <div class="stats-grid stats-grid-sm">
+          <div class="card stat-card">
+            <div id="completedOrders" class="stat-value"></div>
+            <div class="stat-label">已完成</div>
+          </div>
+          <div class="card stat-card">
+            <div id="cancelledOrders" class="stat-value"></div>
+            <div class="stat-label">已取消</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>准备好与猫咪相遇了吗？</h3>
+          <p>快来预约吧，可爱的小猫咪们正等着你</p>
+          <a href="booking.html" class="btn btn-white">立即预约</a>
+        </div>
+        <div class="footer-section">
+          <h3>快速链接</h3>
+          <a href="cats.html">📖 喵生档案馆</a>
+          <a href="booking.html">📅 心动预约站</a>
+          <a href="services.html">✨ 喵力补给站</a>
+          <a href="contact.html">📞 喵语热线</a>
+        </div>
+        <div class="footer-section">
+          <h3>联系方式</h3>
+          <p>📍 喵星喵咪城市星光大道</p>
+          <p>📞 888-8888-8888</p>
+          <p>🕐 10:00 - 20:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 喵屿空间. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    initProfilePage();
+  </script>
+</body>
+</html>

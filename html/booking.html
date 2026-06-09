@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📅 心动预约站 | 喵屿空间</title>
+  <link rel="preload" href="../js/data.js" as="script">
+  <link rel="preload" href="../js/utils.js" as="script">
+  <link rel="preload" href="../js/main.js" as="script">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <div id="floatingCart" class="floating-cart" onclick="scrollToCart()">
+    <span class="floating-cart-icon">🛒</span>
+    <span id="floatingCartCount" class="floating-cart-count">0</span>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="../index.html" class="logo">
+          <img src="../img/喵屿空间.png" alt="喵屿空间">
+          <span>喵屿空间</span>
+        </a>
+        <nav class="nav-links">
+          <a href="../index.html">🐾 喵星人迎宾厅</a>
+          <a href="cats.html">📖 喵生档案馆</a>
+          <a href="booking.html" class="active">📅 心动预约站</a>
+          <a href="history.html">📜 喵爪时光轴</a>
+          <a href="services.html">✨ 喵力补给站</a>
+          <a href="contact.html">📞 喵语热线</a>
+        </nav>
+        <div class="user-actions">
+          <a href="profile.html" class="btn btn-sm">👤 我的</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section bg-warm" style="padding-top: 30px; padding-bottom: 20px;">
+    <div class="container">
+      <div class="page-hero">
+        <div class="page-hero-icon">📅</div>
+        <h1>心动预约站</h1>
+        <p class="page-hero-subtitle">与喵星人的甜蜜邂逅，从这一刻开始<br><span>选择你心仪的猫咪，开启治愈时光</span></p>
+        <div class="page-hero-stats">
+          <div class="page-hero-stat">
+            <div class="page-hero-stat-number">¥78</div>
+            <div class="page-hero-stat-label">起/只猫</div>
+          </div>
+          <div class="page-hero-stat-divider"></div>
+          <div class="page-hero-stat">
+            <div class="page-hero-stat-number">1h</div>
+            <div class="page-hero-stat-label">基础时长</div>
+          </div>
+          <div class="page-hero-stat-divider"></div>
+          <div class="page-hero-stat">
+            <div class="page-hero-stat-number">☕</div>
+            <div class="page-hero-stat-label">免费饮品</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1fr 400px; gap: 40px;">
+        <div>
+          <div class="card" style="margin-bottom: 30px;">
+            <div class="card-body">
+              <h3 style="color: var(--primary-color); margin-bottom: 20px;">🐱 选择猫咪</h3>
+              <div class="card-grid" id="catsSelection" style="grid-template-columns: repeat(3, 1fr);">
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 30px;">
+            <div class="card-body">
+              <h3 style="color: var(--primary-color); margin-bottom: 20px;">📅 选择日期</h3>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="dateSelection">
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 30px;">
+            <div class="card-body">
+              <h3 style="color: var(--primary-color); margin-bottom: 20px;">⏰ 选择时间</h3>
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;" id="timeSelection">
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h3 style="color: var(--primary-color); margin-bottom: 20px;">👤 联系信息</h3>
+              <form id="bookingForm">
+                <div class="form-group">
+                  <label class="form-label">您的姓名 *</label>
+                  <input type="text" class="form-control" id="contactName" placeholder="请输入姓名" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">手机号码 *</label>
+                  <input type="tel" class="form-control" id="contactPhone" placeholder="请输入手机号码" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">备注</label>
+                  <textarea class="form-control" id="contactNotes" rows="3" placeholder="有任何特殊需求请告诉我们"></textarea>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="position: sticky; top: 100px;">
+            <div class="card-body">
+              <h3 style="color: var(--primary-color); margin-bottom: 20px;">📝 预约订单</h3>
+              
+              <div id="orderSummary">
+                <div style="padding: 15px; background: var(--bg-light); border-radius: 8px; margin-bottom: 15px;">
+                  <div style="display: flex; gap: 15px; align-items: center;">
+                    <img id="selectedCatImg" src="https://placekitten.com/100/100" alt="猫咪" style="width: 60px; height: 80px; object-fit: contain; background: var(--bg-warm); border-radius: 8px;">
+                    <div>
+                      <div style="font-weight: 600;" id="selectedCatName">请选择猫咪</div>
+                      <div style="font-size: 14px; color: var(--text-light);" id="selectedCatBreed">-</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="color: var(--text-light);">预约日期</span>
+                    <span style="font-weight: 500;" id="selectedDate">请选择日期</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="color: var(--text-light);">预约时间</span>
+                    <span style="font-weight: 500;" id="selectedTime">请选择时间</span>
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                  <span>基础费用</span>
+                  <span>¥58</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                  <span>猫咪互动费</span>
+                  <span id="catFee">¥0</span>
+                </div>
+
+                <div class="divider"></div>
+
+                <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: var(--primary-color);">
+                  <span>合计</span>
+                  <span id="totalPrice">¥58</span>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="submitOrder()">提交预约</button>
+              <p style="text-align: center; font-size: 14px; color: var(--text-light); margin-top: 15px;">
+                预约成功后客服会电话确认
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>关于我们</h3>
+          <p>喵屿空间是一家以猫咪为主题的特色咖啡馆，致力于为爱猫人士提供一个温馨舒适的休闲空间。</p>
+        </div>
+        <div class="footer-section">
+          <h3>快速链接</h3>
+          <a href="cats.html">📖 喵生档案馆</a>
+          <a href="booking.html">📅 心动预约站</a>
+          <a href="services.html">✨ 喵力补给站</a>
+          <a href="contact.html">📞 喵语热线</a>
+        </div>
+        <div class="footer-section">
+          <h3>联系方式</h3>
+          <p>📍 喵星喵咪城市星光大道</p>
+          <p>📞 888-8888-8888</p>
+          <p>🕐 10:00 - 20:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 喵屿空间. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+  <script>
+    let selectedCat = null;
+    let selectedDate = null;
+    let selectedTime = null;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      selectedDate = Utils.date.formatDate(new Date());
+      renderCatsSelection();
+      renderDateSelection();
+      renderTimeSelection();
+      loadFromUrl();
+      
+      const user = Utils.user.getCurrentUser();
+      if (user) {
+        document.getElementById('contactName').value = user.nickname || '';
+        document.getElementById('contactPhone').value = user.phone || '';
+      }
+    });
+
+    function loadFromUrl() {
+      const catId = Utils.url.getParam('catId');
+      if (catId) {
+        const cat = CatCafeData.cats.find(c => c.id === parseInt(catId));
+        if (cat && cat.available) {
+          selectCat(cat);
+          document.querySelectorAll('.cat-option').forEach(el => {
+            if (parseInt(el.dataset.catId) === cat.id) {
+              el.classList.add('selected');
+            }
+          });
+        }
+      }
+    }
+
+    function renderCatsSelection() {
+      const container = document.getElementById('catsSelection');
+      const availableCats = CatCafeData.cats.filter(cat => cat.available);
+
+      container.innerHTML = availableCats.map(cat => `
+        <div class="cat-option" data-cat-id="${cat.id}" onclick="selectCatById(${cat.id})" style="cursor: pointer; padding: 10px; border: 2px solid #eee; border-radius: 8px; transition: all 0.3s;">
+          <img src="${getImgPath(cat.image)}" alt="${cat.name}" style="width: 100%; height: 140px; object-fit: contain; background: var(--bg-warm); border-radius: 6px;">
+          <div style="text-align: center; margin-top: 8px;">
+            <div style="font-weight: 600; font-size: 14px;">${cat.name}</div>
+            <div style="font-size: 12px; color: var(--text-light);">${cat.breed}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDateSelection() {
+      const container = document.getElementById('dateSelection');
+      const dates = [];
+      
+      for (let i = 0; i < 14; i++) {
+        const date = new Date();
+        date.setDate(date.getDate() + i);
+        dates.push({
+          date: Utils.date.formatDate(date),
+          display: i === 0 ? '今天' : i === 1 ? '明天' : Utils.date.formatDate(date),
+          weekday: Utils.date.getWeekday(date)
+        });
+      }
+
+      container.innerHTML = dates.map((d, index) => `
+        <div class="date-option" data-date="${d.date}" onclick="selectDate('${d.date}')" 
+          style="padding: 12px 20px; border: 2px solid #eee; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.3s; ${index === 0 ? 'border-color: var(--primary-color); background: var(--bg-light);' : ''}">
+          <div style="font-weight: 600;">${d.display}</div>
+          <div style="font-size: 12px; color: var(--text-light);">${d.weekday}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderTimeSelection() {
+      const container = document.getElementById('timeSelection');
+      const slots = CatCafeData.timeSlots;
+      
+      let bookedSlots = [];
+      if (selectedCat && selectedDate) {
+        bookedSlots = getBookedSlots(selectedCat.id, selectedDate);
+      }
+
+      container.innerHTML = slots.map(slot => {
+        const isBooked = bookedSlots.includes(slot.time);
+        const bookedStyle = isBooked ? 
+          'opacity: 0.5; background: var(--bg-light); cursor: not-allowed; border-color: #ddd;' : 
+          'cursor: pointer;';
+        
+        return `
+          <div class="time-option ${isBooked ? 'booked' : ''}" data-time="${slot.time}" 
+            ${isBooked ? '' : `onclick="selectTime('${slot.time}')"`}
+            style="padding: 10px; border: 2px solid #eee; border-radius: 8px; text-align: center; transition: all 0.3s; ${bookedStyle}">
+            <div style="font-weight: 600;">${slot.time}</div>
+            ${isBooked ? '<div style="font-size: 10px; color: var(--text-muted);">已预约</div>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCatById(catId) {
+      const cat = CatCafeData.cats.find(c => c.id === catId);
+      if (cat) selectCat(cat);
+    }
+
+    function selectCat(cat) {
+      selectedCat = cat;
+      
+      document.querySelectorAll('.cat-option').forEach(el => {
+        el.classList.remove('selected');
+        el.style.borderColor = '#eee';
+        el.style.background = 'transparent';
+      });
+      
+      const selectedEl = document.querySelector(`.cat-option[data-cat-id="${cat.id}"]`);
+      if (selectedEl) {
+        selectedEl.classList.add('selected');
+        selectedEl.style.borderColor = 'var(--primary-color)';
+        selectedEl.style.background = 'var(--bg-light)';
+      }
+
+      document.getElementById('selectedCatImg').src = getImgPath(cat.image);
+      document.getElementById('selectedCatName').textContent = cat.name;
+      document.getElementById('selectedCatBreed').textContent = cat.breed;
+      document.getElementById('catFee').textContent = '¥' + CatCafeData.prices.perCat;
+      
+      renderTimeSelection();
+      updateTotalPrice();
+    }
+
+    function selectDate(date) {
+      selectedDate = date;
+      
+      document.querySelectorAll('.date-option').forEach(el => {
+        el.style.borderColor = '#eee';
+        el.style.background = 'transparent';
+      });
+      
+      const selectedEl = document.querySelector(`.date-option[data-date="${date}"]`);
+      if (selectedEl) {
+        selectedEl.style.borderColor = 'var(--primary-color)';
+        selectedEl.style.background = 'var(--bg-light)';
+      }
+
+      const displayDate = date === Utils.date.getToday() ? '今天' : 
+                          date === Utils.date.getTomorrow() ? '明天' : date;
+      document.getElementById('selectedDate').textContent = displayDate;
+      
+      renderTimeSelection();
+    }
+
+    function selectTime(time) {
+      selectedTime = time;
+      
+      document.querySelectorAll('.time-option').forEach(el => {
+        el.style.borderColor = '#eee';
+        el.style.background = 'transparent';
+      });
+      
+      const selectedEl = document.querySelector(`.time-option[data-time="${time}"]`);
+      if (selectedEl) {
+        selectedEl.style.borderColor = 'var(--primary-color)';
+        selectedEl.style.background = 'var(--bg-light)';
+      }
+
+      document.getElementById('selectedTime').textContent = time;
+    }
+
+    function updateTotalPrice() {
+      let total = CatCafeData.prices.basePrice;
+      if (selectedCat) {
+        total += CatCafeData.prices.perCat;
+      }
+      document.getElementById('totalPrice').textContent = '¥' + total;
+    }
+
+    function validateForm() {
+      const name = document.getElementById('contactName').value.trim();
+      const phone = document.getElementById('contactPhone').value.trim();
+      
+      if (!selectedCat) {
+        Utils.notification.warning('请选择一只猫咪');
+        return false;
+      }
+      
+      if (!selectedDate) {
+        Utils.notification.warning('请选择预约日期');
+        return false;
+      }
+      
+      if (!selectedTime) {
+        Utils.notification.warning('请选择预约时间');
+        return false;
+      }
+      
+      if (!name) {
+        Utils.notification.warning('请填写您的姓名');
+        return false;
+      }
+      
+      if (!phone) {
+        Utils.notification.warning('请填写您的手机号码');
+        return false;
+      }
+      
+      if (!Utils.validate.phone(phone)) {
+        Utils.notification.warning('请填写正确的手机号码');
+        return false;
+      }
+      
+      return true;
+    }
+
+    function submitOrder() {
+      if (!validateForm()) return;
+
+      if (!isSlotAvailable(selectedCat.id, selectedDate, selectedTime)) {
+        Utils.notification.error('该时间段已被预约，请选择其他时间');
+        return;
+      }
+
+      const orderData = {
+        catId: selectedCat.id,
+        catName: selectedCat.name,
+        date: selectedDate,
+        time: selectedTime,
+        price: CatCafeData.prices.basePrice + CatCafeData.prices.perCat,
+        notes: document.getElementById('contactNotes').value.trim()
+      };
+
+      const newOrder = createOrder(orderData);
+      
+      if (newOrder.error) {
+        Utils.notification.error(newOrder.error);
+        return;
+      }
+      
+      Utils.notification.success('预约成功！订单号：' + newOrder.id);
+      
+      setTimeout(() => {
+        window.location.href = 'history.html';
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
